@@ -1,0 +1,14 @@
+<?php
+
+return [
+    'national_id' => 'يجب أن يكون :attribute رقمًا قوميًا مصريًا صحيحًا.',
+    'national_id_min_age' => 'يجب ألا يقل عمر صاحب :attribute عن :age سنة.',
+    'national_id_max_age' => 'يجب ألا يزيد عمر صاحب :attribute على :age سنة.',
+    'national_id_male' => 'يجب أن يكون :attribute لذكر.',
+    'national_id_female' => 'يجب أن يكون :attribute لأنثى.',
+    'mobile' => 'يجب أن يكون :attribute رقم هاتف محمول مصريًا صحيحًا.',
+    'mobile_operator' => 'يجب أن يكون :attribute على إحدى الشبكات التالية: :operators.',
+    'iban' => 'يجب أن يكون :attribute رقم آيبان مصريًا صحيحًا.',
+    'tax_number' => 'يجب أن يكون :attribute رقم تسجيل ضريبي مصريًا صحيحًا من 9 أرقام.',
+    'postal_code' => 'يجب أن يكون :attribute رمزًا بريديًا مصريًا صحيحًا من 5 أرقام.',
+];
