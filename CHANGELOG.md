@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+- Egyptian landline rule (`egyptian_landline`) with area code, governorate and E.164 output
+- `egyptian_phone` rule that accepts a mobile or a landline number
+- `Egypt::landline()` on the facade
+
 ## 1.0.0 - 2026-12-22
 
 - Supports Laravel 12 and 13 on PHP 8.2+

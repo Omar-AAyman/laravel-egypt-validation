@@ -5,7 +5,7 @@
 ![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-ff2d20)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Validation rules for Egyptian data in Laravel: **national ID, mobile numbers, IBAN, tax registration number and postal code**. The national ID rule also tells you the holder's birth date, age, gender and governorate. Messages ship in Arabic and English.
+Validation rules for Egyptian data in Laravel: **national ID, mobile and landline numbers, IBAN, tax registration number and postal code**. The national ID rule also tells you the holder's birth date, age, gender and governorate. Messages ship in Arabic and English.
 
 [العربية ↓](#بالعربية)
 
@@ -42,6 +42,8 @@ php artisan vendor:publish --tag=egypt-validation-lang
 | --- | --- | --- |
 | `egyptian_national_id` | `new EgyptianNationalId` | 14 digits, century, a real birth date that is not in the future, a known governorate code |
 | `egyptian_mobile` | `new EgyptianMobile` | `010`, `011`, `012`, `015` numbers in local or international format |
+| `egyptian_landline` | `new EgyptianLandline` | `02` + 8 digits (Greater Cairo), `03` + 7 digits (Alexandria), or a two-digit area code + 7 digits |
+| `egyptian_phone` | `new EgyptianPhone` | a mobile **or** a landline number |
 | `egyptian_iban` | `new EgyptianIban` | `EG` + 27 digits and the ISO 7064 mod 97 check digits |
 | `egyptian_tax_number` | `new EgyptianTaxNumber` | 9 digits, with or without dashes (`123-456-789`) |
 | `egyptian_postal_code` | `new EgyptianPostalCode` | 5 digits |
@@ -89,6 +91,12 @@ $mobile->e164();         // +201112345678 (store this)
 $mobile->national;       // 01112345678
 $mobile->operator;       // MobileOperator::Etisalat
 
+$landline = Egypt::landline('088 234 5678');
+
+$landline->e164();       // +20882345678
+$landline->area;         // LandlineArea::Asyut
+$landline->governorate(); // Governorate::Asyut
+
 $iban = Egypt::iban('eg38 0019 0005 0000 0000 2631 8000 2');
 
 $iban->formatted();      // EG38 0019 0005 0000 0000 2631 8000 2
@@ -118,7 +126,7 @@ Tests run on PHP 8.2 to 8.4 with Laravel 12 and 13.
 
 ## Contributing
 
-Issues and pull requests are welcome, especially new Egyptian formats (commercial register, landlines) or corrections to the governorate list.
+Issues and pull requests are welcome, especially new Egyptian formats (such as the commercial register) or corrections to the governorate list.
 
 ## License
 
@@ -130,7 +138,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## بالعربية
 
-حزمة تحقق (Validation) لبيانات مصرية في Laravel: **الرقم القومي، ورقم الهاتف المحمول، والآيبان، ورقم التسجيل الضريبي، والرمز البريدي**. وتستخرج من الرقم القومي تاريخ الميلاد والعمر والنوع والمحافظة. رسائل الخطأ متاحة بالعربية والإنجليزية.
+حزمة تحقق (Validation) لبيانات مصرية في Laravel: **الرقم القومي، وأرقام الهاتف المحمول والأرضي، والآيبان، ورقم التسجيل الضريبي، والرمز البريدي**. وتستخرج من الرقم القومي تاريخ الميلاد والعمر والنوع والمحافظة. رسائل الخطأ متاحة بالعربية والإنجليزية.
 
 ### لماذا؟
 

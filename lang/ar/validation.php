@@ -8,6 +8,8 @@ return [
     'national_id_female' => 'يجب أن يكون :attribute لأنثى.',
     'mobile' => 'يجب أن يكون :attribute رقم هاتف محمول مصريًا صحيحًا.',
     'mobile_operator' => 'يجب أن يكون :attribute على إحدى الشبكات التالية: :operators.',
+    'landline' => 'يجب أن يكون :attribute رقم هاتف أرضي مصريًا صحيحًا.',
+    'phone' => 'يجب أن يكون :attribute رقم هاتف محمول أو أرضي مصريًا صحيحًا.',
     'iban' => 'يجب أن يكون :attribute رقم آيبان مصريًا صحيحًا.',
     'tax_number' => 'يجب أن يكون :attribute رقم تسجيل ضريبي مصريًا صحيحًا من 9 أرقام.',
     'postal_code' => 'يجب أن يكون :attribute رمزًا بريديًا مصريًا صحيحًا من 5 أرقام.',
