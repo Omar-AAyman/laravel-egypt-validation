@@ -6,8 +6,10 @@ use Illuminate\Support\Facades\Validator;
 use OmarAyman\EgyptValidation\Facades\Egypt;
 use OmarAyman\EgyptValidation\MobileOperator;
 use OmarAyman\EgyptValidation\Rules\EgyptianIban;
+use OmarAyman\EgyptValidation\Rules\EgyptianLandline;
 use OmarAyman\EgyptValidation\Rules\EgyptianMobile;
 use OmarAyman\EgyptValidation\Rules\EgyptianNationalId;
+use OmarAyman\EgyptValidation\Rules\EgyptianPhone;
 use OmarAyman\EgyptValidation\Rules\EgyptianPostalCode;
 use OmarAyman\EgyptValidation\Rules\EgyptianTaxNumber;
 use OmarAyman\EgyptValidation\Tests\TestCase;
@@ -98,6 +100,18 @@ class ValidationRulesTest extends TestCase
         $validator = Validator::make(['phone' => '01512345678'], ['phone' => [$rule]]);
 
         $this->assertSame('The phone must be on one of these networks: Vodafone, Orange.', $validator->errors()->first('phone'));
+    }
+
+    public function test_landline_and_phone_rules(): void
+    {
+        $validator = Validator::make(
+            ['office' => '02 2345 6789', 'contact' => '01001234567', 'contact_2' => '0882345678', 'fax' => '01001234567'],
+            ['office' => 'egyptian_landline', 'contact' => 'egyptian_phone', 'contact_2' => [new EgyptianPhone], 'fax' => [new EgyptianLandline]],
+        );
+
+        $this->assertSame(['fax'], array_keys($validator->errors()->messages()));
+        $this->assertSame('The fax must be a valid Egyptian landline number.', $validator->errors()->first('fax'));
+        $this->assertSame('+20223456789', Egypt::landline('0223456789')?->e164());
     }
 
     public function test_postal_code_rule_object(): void

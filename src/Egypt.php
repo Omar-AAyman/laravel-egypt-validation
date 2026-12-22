@@ -19,6 +19,11 @@ class Egypt
         return MobileNumber::tryParse($value);
     }
 
+    public function landline(mixed $value): ?LandlineNumber
+    {
+        return LandlineNumber::tryParse($value);
+    }
+
     public function iban(mixed $value): ?Iban
     {
         return Iban::tryParse($value);

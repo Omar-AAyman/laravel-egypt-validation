@@ -8,6 +8,8 @@ return [
     'national_id_female' => 'The :attribute must belong to a female.',
     'mobile' => 'The :attribute must be a valid Egyptian mobile number.',
     'mobile_operator' => 'The :attribute must be on one of these networks: :operators.',
+    'landline' => 'The :attribute must be a valid Egyptian landline number.',
+    'phone' => 'The :attribute must be a valid Egyptian mobile or landline number.',
     'iban' => 'The :attribute must be a valid Egyptian IBAN.',
     'tax_number' => 'The :attribute must be a valid Egyptian tax registration number (9 digits).',
     'postal_code' => 'The :attribute must be a valid Egyptian postal code (5 digits).',
