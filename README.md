@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/Omar-AAyman/laravel-egypt-validation/actions/workflows/tests.yml/badge.svg)](https://github.com/Omar-AAyman/laravel-egypt-validation/actions/workflows/tests.yml)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777bb4)
-![Laravel](https://img.shields.io/badge/Laravel-11%20%7C%2012%20%7C%2013-ff2d20)
+![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-ff2d20)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Validation rules for Egyptian data in Laravel: **national ID, mobile numbers, IBAN, tax registration number and postal code**. The national ID rule also tells you the holder's birth date, age, gender and governorate. Messages ship in Arabic and English.
@@ -114,7 +114,7 @@ The 14th digit is a check digit, but its algorithm has never been officially pub
 composer test
 ```
 
-Tests run on PHP 8.2 to 8.4 with Laravel 11, 12 and 13.
+Tests run on PHP 8.2 to 8.4 with Laravel 12 and 13.
 
 ## Contributing
 
