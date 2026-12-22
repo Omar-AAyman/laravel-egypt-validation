@@ -1,0 +1,16 @@
+name: New rule or feature
+description: Suggest a new Egyptian format or an option for an existing rule.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: format
+    attributes:
+      label: What should be validated
+      description: Describe the format, with a made-up example and a link to where it is defined.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: How you would like to use it
+      placeholder: "'cr_number' => ['required', 'egyptian_commercial_register']"

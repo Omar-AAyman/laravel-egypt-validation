@@ -1,0 +1,18 @@
+name: Data correction
+description: A governorate code, operator prefix or landline area code is wrong or missing.
+labels: [data]
+body:
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change
+      placeholder: Landline area code 82 should be Beni Suef, not ...
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to a government or operator page, or another reliable source.
+    validations:
+      required: true

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Contributing guide, issue templates and Dependabot
+
 ## 1.1.0 - 2026-12-22
 
 - Egyptian landline rule (`egyptian_landline`) with area code, governorate and E.164 output
