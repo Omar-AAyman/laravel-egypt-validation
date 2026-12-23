@@ -7,6 +7,7 @@ use OmarAyman\EgyptValidation\Facades\Egypt;
 use OmarAyman\EgyptValidation\MobileOperator;
 use OmarAyman\EgyptValidation\Rules\EgyptianIban;
 use OmarAyman\EgyptValidation\Rules\EgyptianLandline;
+use OmarAyman\EgyptValidation\Rules\EgyptianLicencePlate;
 use OmarAyman\EgyptValidation\Rules\EgyptianMobile;
 use OmarAyman\EgyptValidation\Rules\EgyptianNationalId;
 use OmarAyman\EgyptValidation\Rules\EgyptianPhone;
@@ -128,6 +129,19 @@ class ValidationRulesTest extends TestCase
         foreach (['1151', '115111', '37599140', '37599A4', '', null] as $code) {
             $this->assertFalse(EgyptianPostalCode::isValid($code), json_encode($code));
         }
+    }
+
+    public function test_licence_plate_rules(): void
+    {
+        $validator = Validator::make(
+            ['car' => 'س أ ب ١٢٣٤', 'van' => 'هـ 3', 'bus' => 'ABC 123', 'truck' => 'خ 12'],
+            ['car' => 'egyptian_licence_plate', 'van' => [new EgyptianLicencePlate], 'bus' => 'egyptian_licence_plate', 'truck' => [new EgyptianLicencePlate]],
+        );
+
+        $this->assertSame(['bus', 'truck'], array_keys($validator->errors()->messages()));
+        $this->assertSame('The bus must be a valid Egyptian licence plate, such as أ ب ج 1234.', $validator->errors()->first('bus'));
+        $this->assertSame('The truck must be a valid Egyptian licence plate, such as أ ب ج 1234.', $validator->errors()->first('truck'));
+        $this->assertSame('س أ ب 1234', Egypt::licencePlate('١٢٣٤ س ا ب')?->formatted());
     }
 
     public function test_facade_parses_values(): void

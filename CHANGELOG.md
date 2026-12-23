@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Licence plate rule (`egyptian_licence_plate`) and `Egypt::licencePlate()`
 - `egyptian_postal_code` now accepts the seven-digit national postcode as well as the older five-digit one
 - Contributing guide, issue templates and Dependabot
 
