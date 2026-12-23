@@ -5,7 +5,7 @@
 ![Laravel](https://img.shields.io/badge/Laravel-12%20%7C%2013-ff2d20)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Validation rules for Egyptian data in Laravel: **national ID, mobile and landline numbers, IBAN, tax registration number and postal code**. The national ID rule also tells you the holder's birth date, age, gender and governorate. Messages ship in Arabic and English.
+Validation rules for Egyptian data in Laravel: **national ID, mobile and landline numbers, IBAN, tax registration number, licence plates and postal code**. The national ID rule also tells you the holder's birth date, age, gender and governorate. Messages ship in Arabic and English.
 
 [العربية ↓](#بالعربية)
 
@@ -46,7 +46,8 @@ php artisan vendor:publish --tag=egypt-validation-lang
 | `egyptian_phone` | `new EgyptianPhone` | a mobile **or** a landline number |
 | `egyptian_iban` | `new EgyptianIban` | `EG` + 27 digits and the ISO 7064 mod 97 check digits |
 | `egyptian_tax_number` | `new EgyptianTaxNumber` | 9 digits, with or without dashes (`123-456-789`) |
-| `egyptian_postal_code` | `new EgyptianPostalCode` | 5 digits |
+| `egyptian_licence_plate` | `new EgyptianLicencePlate` | 1 to 3 of the 17 Arabic letters used on plates and a number of 1 to 4 digits, in either order |
+| `egyptian_postal_code` | `new EgyptianPostalCode` | 7 digits (the current system) or 5 digits (the older one) |
 
 All rules accept Arabic-Indic digits (`٠١٢٣`) and ignore spaces and dashes.
 
@@ -103,6 +104,12 @@ $iban->formatted();      // EG38 0019 0005 0000 0000 2631 8000 2
 $iban->bankCode();       // 0019
 $iban->accountNumber();  // 00000000263180002
 
+$plate = Egypt::licencePlate('١٢٣٤ س ا ب');
+
+$plate->formatted();     // س أ ب 1234 (store this)
+$plate->letters;         // سأب
+$plate->number;          // 1234
+
 Egypt::digits('٠١٠-١٢٣'); // 010123
 ```
 
@@ -115,6 +122,10 @@ $user->phone = Egypt::mobile($request->phone)->e164();
 ## What the national ID check does not do
 
 The 14th digit is a check digit, but its algorithm has never been officially published, and the community guesses disagree. Rather than reject real IDs, this package does not verify it. It also cannot tell you whether an ID was actually issued; for that you need an official service.
+
+## What the licence plate check does not do
+
+It covers the plates issued since 2008, including short ones sold at auction such as `هـ 3`. It does not cover army, police or diplomatic plates, and it does not guess the governorate, because Cairo, Giza and auction plates do not follow the letter codes.
 
 ## Testing
 
@@ -138,7 +149,7 @@ MIT. See [LICENSE](LICENSE).
 
 ## بالعربية
 
-حزمة تحقق (Validation) لبيانات مصرية في Laravel: **الرقم القومي، وأرقام الهاتف المحمول والأرضي، والآيبان، ورقم التسجيل الضريبي، والرمز البريدي**. وتستخرج من الرقم القومي تاريخ الميلاد والعمر والنوع والمحافظة. رسائل الخطأ متاحة بالعربية والإنجليزية.
+حزمة تحقق (Validation) لبيانات مصرية في Laravel: **الرقم القومي، وأرقام الهاتف المحمول والأرضي، والآيبان، ورقم التسجيل الضريبي، ولوحات المركبات، والرمز البريدي**. وتستخرج من الرقم القومي تاريخ الميلاد والعمر والنوع والمحافظة. رسائل الخطأ متاحة بالعربية والإنجليزية.
 
 ### لماذا؟
 

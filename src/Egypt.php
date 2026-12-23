@@ -29,6 +29,11 @@ class Egypt
         return Iban::tryParse($value);
     }
 
+    public function licencePlate(mixed $value): ?LicencePlate
+    {
+        return LicencePlate::tryParse($value);
+    }
+
     /**
      * Convert Arabic-Indic digits to ASCII and strip spaces and dashes.
      */

@@ -30,6 +30,7 @@ class EgyptValidationServiceProvider extends ServiceProvider
         $this->registerStringRule('egyptian_phone', 'phone', fn (mixed $value): bool => EgyptianPhone::isValid($value));
         $this->registerStringRule('egyptian_iban', 'iban', fn (mixed $value): bool => Iban::isValid($value));
         $this->registerStringRule('egyptian_tax_number', 'tax_number', fn (mixed $value): bool => EgyptianTaxNumber::isValid($value));
+        $this->registerStringRule('egyptian_licence_plate', 'licence_plate', fn (mixed $value): bool => LicencePlate::isValid($value));
         $this->registerStringRule('egyptian_postal_code', 'postal_code', fn (mixed $value): bool => EgyptianPostalCode::isValid($value));
     }
 
