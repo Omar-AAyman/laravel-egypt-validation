@@ -46,7 +46,7 @@ php artisan vendor:publish --tag=egypt-validation-lang
 | `egyptian_phone` | `new EgyptianPhone` | a mobile **or** a landline number |
 | `egyptian_iban` | `new EgyptianIban` | `EG` + 27 digits and the ISO 7064 mod 97 check digits |
 | `egyptian_tax_number` | `new EgyptianTaxNumber` | 9 digits, with or without dashes (`123-456-789`) |
-| `egyptian_postal_code` | `new EgyptianPostalCode` | 5 digits |
+| `egyptian_postal_code` | `new EgyptianPostalCode` | 7 digits (the current system) or 5 digits (the older one) |
 
 All rules accept Arabic-Indic digits (`٠١٢٣`) and ignore spaces and dashes.
 

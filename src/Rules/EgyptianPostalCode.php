@@ -7,13 +7,16 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use OmarAyman\EgyptValidation\Support\Digits;
 
 /**
- * Egyptian postal code: five digits.
+ * Egyptian postal code: seven digits in the current national system, or five
+ * digits in the older one that many addresses still use.
+ *
+ * @see https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/egyEn.pdf
  */
 class EgyptianPostalCode implements ValidationRule
 {
     public static function isValid(mixed $value): bool
     {
-        return (bool) preg_match('/^\d{5}$/', Digits::clean($value));
+        return (bool) preg_match('/^\d{5}(?:\d{2})?$/', Digits::clean($value));
     }
 
     public function validate(string $attribute, mixed $value, Closure $fail): void

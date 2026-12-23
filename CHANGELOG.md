@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `egyptian_postal_code` now accepts the seven-digit national postcode as well as the older five-digit one
 - Contributing guide, issue templates and Dependabot
 
 ## 1.1.0 - 2026-12-22

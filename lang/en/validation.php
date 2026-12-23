@@ -12,5 +12,5 @@ return [
     'phone' => 'The :attribute must be a valid Egyptian mobile or landline number.',
     'iban' => 'The :attribute must be a valid Egyptian IBAN.',
     'tax_number' => 'The :attribute must be a valid Egyptian tax registration number (9 digits).',
-    'postal_code' => 'The :attribute must be a valid Egyptian postal code (5 digits).',
+    'postal_code' => 'The :attribute must be a valid Egyptian postal code (5 or 7 digits).',
 ];

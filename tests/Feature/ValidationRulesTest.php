@@ -43,7 +43,7 @@ class ValidationRulesTest extends TestCase
         );
 
         $this->assertSame('The phone must be a valid Egyptian mobile number.', $validator->errors()->first('phone'));
-        $this->assertSame('The postal code must be a valid Egyptian postal code (5 digits).', $validator->errors()->first('postal_code'));
+        $this->assertSame('The postal code must be a valid Egyptian postal code (5 or 7 digits).', $validator->errors()->first('postal_code'));
     }
 
     public function test_messages_follow_the_current_locale(): void
@@ -117,6 +117,17 @@ class ValidationRulesTest extends TestCase
     public function test_postal_code_rule_object(): void
     {
         $this->assertTrue(Validator::make(['zip' => '٢١٥٣٢'], ['zip' => [new EgyptianPostalCode]])->passes());
+    }
+
+    public function test_postal_code_accepts_the_old_and_new_lengths_only(): void
+    {
+        foreach (['11511', '3759914', '1062261', '٣٧٥٩٩١٤'] as $code) {
+            $this->assertTrue(EgyptianPostalCode::isValid($code), $code);
+        }
+
+        foreach (['1151', '115111', '37599140', '37599A4', '', null] as $code) {
+            $this->assertFalse(EgyptianPostalCode::isValid($code), json_encode($code));
+        }
     }
 
     public function test_facade_parses_values(): void
