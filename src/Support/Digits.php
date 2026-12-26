@@ -20,7 +20,8 @@ final class Digits
     }
 
     /**
-     * Convert digits to ASCII and remove spaces, dashes, dots, slashes and parentheses.
+     * Convert digits to ASCII and remove spaces, every kind of dash, dots, slashes,
+     * parentheses, and the invisible marks that come with text pasted from other apps.
      */
     public static function clean(mixed $value): string
     {
@@ -28,6 +29,6 @@ final class Digits
             return '';
         }
 
-        return (string) preg_replace('/[\s\-\.\/\(\)\x{00A0}\x{200F}\x{200E}]+/u', '', self::toAscii((string) $value));
+        return (string) preg_replace('/[\s\p{Pd}\x{2212}\.\/\(\)\p{Cf}]+/u', '', self::toAscii((string) $value));
     }
 }
