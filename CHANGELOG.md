@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 1.2.1 - 2026-12-26
+
+- Numbers pasted with long dashes, direction marks or zero-width characters are now read correctly
+
 ## 1.2.0 - 2026-12-23
 
 - Licence plate rule (`egyptian_licence_plate`) and `Egypt::licencePlate()`
